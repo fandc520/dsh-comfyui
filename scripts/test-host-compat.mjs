@@ -1,6 +1,6 @@
 /**
  * Offline host-compatibility test: install gate, load seam and the jobs
- * contract, across every dsh line `engines.dsh` admits (0.1.2 … 0.2.x).
+ * contract, across every dsh line `engines.dsh` admits (0.1.2 … 0.3.x).
  *
  * Drives the plugin's public entry `apply(ctx, entryConfig)` from the built
  * bundle (../lib/index.js) against a stub host context that models ONLY the
@@ -356,8 +356,12 @@ const mustSatisfy = [
   '0.2.0',
   '0.2.1-alpha.1',
   '0.2.1-rc.2',
+  '0.3.0-alpha.1',
+  '0.3.0-rc.1',
+  '0.3.0-rc.2',
+  '0.3.0',
 ]
-const mustNotSatisfy = ['0.1.1', '0.3.0-alpha.1', '0.3.0']
+const mustNotSatisfy = ['0.1.1', '0.4.0-0', '0.4.0-alpha.1']
 for (const [gate, range] of Object.entries(gates)) {
   check(`manifest declares ${gate}`, typeof range === 'string' && range.length > 0, `range=${JSON.stringify(range)}`)
   if (typeof range !== 'string') continue
