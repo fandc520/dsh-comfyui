@@ -10,6 +10,7 @@
 - 入口：host 侧 `lib/index.js`（由 `src/*.ts` 经 tsc 编译）；浏览器侧 `client/client.js`（由 `src/client/*` 经 tsdown 打包）。
 - 宿主兼容：dsh 0.2.1 起兼容性检查**只读 `engines.dsh`**（`>=0.1.2-alpha.4 <0.4.0-0`，宿主按 includePrerelease 匹配），有它就忽略 peer；更老的宿主只读 peer，所以两处必须**同步放宽**，新增宿主线时一起改。
 - peer 依赖：`@deepseek-ai/cordis`（必需）、`@deepseek-ai/dsh-settings`（`^0.1.2-alpha.4 || ^0.1.5-alpha.1 || ^0.1.6-alpha.1 || ^0.1.7-alpha.1 || ^0.2.0-alpha.1 || ^0.2.1-alpha.1 || ^0.3.0-alpha.1`——semver 的预发布版只匹配同一 x.y.z，所以每条宿主线都要单列，**必选**——0.4.0 起摘掉 optional，老宿主安装会触发 dshmarket 风险横幅而非静默降级）。运行时依赖只有 `@deepseek-ai/schemastery`。
+- 开发依赖：`@deepseek-ai/dsh-settings` 的 `devDependencies` 仍钉 `^0.2.1-rc.2`（源码仅 `import type`，只用于 typecheck 与构建）；真实 0.3.0-rc.2 验证需另装隔离核心（本机 `D:/dsh/1/temp/dsh-rc2`）并使用独立 `DSH_HOME`，不要改动真实 profile；`test-host-compat.mjs` 的 0.3 断言覆盖的是 `engines.dsh`/peer 闸门，不等于 0.3 真实宿主启动。
 - `cordis.patch.yml` 把插件以 `id: comfyui` 插入 profile 层栈；`package.json` 的 `dsh` 字段声明 bundle patch 与 client 平台/注入。
 
 ## 常用命令
